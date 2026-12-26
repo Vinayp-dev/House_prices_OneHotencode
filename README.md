@@ -1,39 +1,49 @@
-# House Prices Prediction with One-Hot Encoding
+# House Price Prediction with One-Hot Encoding
 
-This repository demonstrates how to build a simple **Linear Regression** model to predict house prices based on categorical and numerical data. In this project, I've explored different techniques for handling categorical variables, particularly **dummy variables** and **one-hot encoding**, to convert categorical data into a numerical format suitable for machine learning models.
+A small machine-learning project demonstrating how categorical and numerical features can be prepared for a **Linear Regression** model.
 
-## Dataset
+The example uses a house-price dataset with the following columns:
 
-The dataset used for this project contains the following features:
-- **Town** (categorical): The town where the house is located.
-- **Area** (numerical): The size of the house in square feet.
-- **Price** (numerical): The price of the house, which serves as the target variable for prediction.
+| Feature | Type | Role |
+|---|---|---|
+| Town | Categorical | Input |
+| Area | Numerical | Input |
+| Price | Numerical | Prediction target |
 
-## Model
+## What This Project Covers
 
-The **Linear Regression** model was trained on the dataset to predict house prices based on the town and area. Linear Regression is a simple, interpretable model that works well for understanding the relationships between the inputs and the target variable.
+- Preparing tabular data with Pandas.
+- Converting the categorical `Town` feature into numerical columns.
+- Comparing dummy-variable encoding and one-hot encoding.
+- Training Linear Regression models using the transformed features.
+- Understanding the dummy variable trap and why one category may need to be dropped when using an intercept.
 
-## Techniques Used
+## Encoding Approaches
 
-Handling categorical data is crucial for training machine learning models. Since the town is a categorical feature, I explored two common techniques for converting it into a numerical format:
+### Dummy variables
 
-1. **Dummy Variables**: In this approach, the categorical variable is converted into multiple binary columns, where each column represents a possible category, and a value of 1 or 0 indicates the presence or absence of that category for a given row.
+Each town is represented by a binary indicator column. A row has a value of 1 for its corresponding town and 0 for the others.
 
-2. **One-Hot Encoding**: Similar to dummy variables, one-hot encoding transforms the categorical data into binary columns. However, special attention must be given to avoid the **dummy variable trap**, which occurs when one of the categories is perfectly predictable from the others. This can lead to multicollinearity issues in the model.
+### One-hot encoding
 
-I ensured that the dummy variable trap was handled by either dropping one of the categories during encoding or using built-in functions that manage this issue.
+One-hot encoding represents each category as a binary feature. When used with Linear Regression and an intercept, retaining every category column can introduce perfect multicollinearity. Dropping one category is a common way to avoid this dummy-variable trap.
 
-## Model Development
+## Model Workflow
 
-I built two versions of the Linear Regression model, one using dummy variables and the other using one-hot encoding. In both cases:
-- The categorical variable "town" was encoded into numerical columns.
-- The **area** feature remained unchanged, as it is already a numerical value.
-- The models were then trained on this transformed data to predict house prices.
+1. Load and inspect the dataset.
+2. Separate the input features (`Town` and `Area`) from the target (`Price`).
+3. Encode the categorical town feature.
+4. Fit Linear Regression models on the transformed data.
+5. Use the fitted models to predict house prices.
 
-## Performance
+## Technology
 
-Given that the dataset was relatively small, training time was minimal, and the model performed well in terms of accuracy for such a dataset size. For larger datasets, training time may increase, but the methods employed here will still be valid for handling categorical data and building a robust model.
+- Python
+- Pandas
+- Scikit-learn
+- Linear Regression
+- Categorical feature encoding
 
-## Conclusion
+## Scope
 
-This project highlights the importance of handling categorical data in machine learning. By using dummy variables and one-hot encoding, we can effectively incorporate categorical features into our models and avoid potential pitfalls like the dummy variable trap. This approach can be applied to larger datasets to train more complex models with greater predictive power.
+This is an educational example focused on categorical-feature encoding and a basic regression workflow. The repository notes do not provide a reproducible train/test evaluation or numerical error metrics, so no predictive-performance claim is made here.
